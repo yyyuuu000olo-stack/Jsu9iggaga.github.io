@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hub - Все бесплатные AI модели</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-chat: #16213e;
+            --accent-primary: #6c63ff;
+            --accent-secondary: #ff6584;
+            --accent-green: #43e97b;
+            --accent-blue: #38f9d7;
+            --accent-orange: #f093fb;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --border: #2a2a3e;
+            --gradient-1: linear-gradient(135deg, #6c63ff, #38f9d7);
+            --gradient-2: linear-gradient(135deg, #f093fb, #f5576c);
+            --gradient-3: linear-gradient(135deg, #43e97b, #38f9d7);
+            --gradient-4: linear-gradient(135deg, #fa709a, #fee140);
+            --gradient-5: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            --gradient-6: linear-gradient(135deg, #fccb90, #d57eeb);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(108, 99, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(56, 249, 215, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(255, 101, 132, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(108, 99, 255, 0); }
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stat-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* MAIN CONTENT */
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 80px 2rem 60px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            border-radius: 20px;
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        /* SEARCH */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 60px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 60px 16px 24px;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        /* FILTER TABS */
+        .filter-section {
+            padding: 0 2rem 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .filter-tab {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 18px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .filter-tab.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+
+        .filter-count {
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 1px 8px;
+            font-size: 0.75rem;
+        }
+
+        /* MODELS GRID */
+        .models-section {
+            padding: 20px 2rem 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .models-count {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        /* MODEL CARD */
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .model-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(108, 99, 255, 0.4);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .model-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-gradient-1::before { background: var(--gradient-1); }
+        .card-gradient-2::before { background: var(--gradient-2); }
+        .card-gradient-3::before { background: var(--gradient-3); }
+        .card-gradient-4::before { background: var(--gradient-4); }
+        .card-gradient-5::before { background: var(--gradient-5); }
+        .card-gradient-6::before { background: var(--gradient-6); }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .model-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .avatar-1 { background: var(--gradient-1); }
+        .avatar-2 { background: var(--gradient-2); }
+        .avatar-3 { background: var(--gradient-3); }
+        .avatar-4 { background: var(--gradient-4); }
+        .avatar-5 { background: var(--gradient-5); }
+        .avatar-6 { background: var(--gradient-6); }
+
+        .card-info {
+            flex: 1;
+        }
+
+        .card-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .card-company {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .card-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .badge-free {
+            background: rgba(67, 233, 123, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(67, 233, 123, 0.3);
+        }
+
+        .badge-fast {
+            background: rgba(56, 249, 215, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 249, 215, 0.3);
+        }
+
+        .badge-new {
+            background: rgba(255, 101, 132, 0.15);
+            color: var(--accent-secondary);
+            border: 1px solid rgba(255, 101, 132, 0.3);
+        }
+
+        .badge-powerful {
+            background: rgba(108, 99, 255, 0.15);
+            color: var(--accent-primary);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+
+        .badge-code {
+            background: rgba(240, 147, 251, 0.15);
+            color: var(--accent-orange);
+            border: 1px solid rgba(240, 147, 251, 0.3);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .card-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .spec-item {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .spec-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-value {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-chat {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: var(--gradient-1);
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-chat:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-info {
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-info:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .rating-bar {
+            height: 3px;
+            background: var(--bg-secondary);
+            border-radius: 2px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .rating-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 1s ease;
+        }
+
+        /* CHAT MODAL */
+        .chat-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .chat-overlay.open {
+            display: flex;
+        }
+
+        .chat-window {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 800px;
+            height: 85vh;
+            max-height: 700px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(60px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .chat-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg-card);
+        }
+
+        .chat-model-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .chat-model-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .chat-model-info p {
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .online-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        .chat-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .chat-close:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        /* Quick prompts */
+        .quick-prompts {
+            padding: 16px 20px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+            background: rgba(26, 26, 46, 0.5);
+        }
+
+        .quick-prompt {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .quick-prompt:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px;
+        }
+
+        /* Welcome message */
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .welcome-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .welcome-message h4 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .welcome-message p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 85%;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: var(--gradient-1);
+        }
+
+        .message-content {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            border: 1px solid var(--border);
+        }
+
+        .message.user .message-content {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            border-radius: 16px 4px 16px 16px;
+        }
+
+        .message:not(.user) .message-content {
+            border-radius: 4px 16px 16px 16px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            text-align: right;
+        }
+
+        .message.user .message-time {
+            text-align: left;
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 12px;
+            max-width: 85%;
+            align-items: center;
+        }
+
+        .typing-dots {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px 16px 16px 16px;
+            padding: 14px 18px;
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            animation: typing 1.4s ease-in-out infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(1); opacity: 0.5; }
+            40% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* Chat input */
+        .chat-input-area {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-card);
+        }
+
+        .chat-input-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .chat-textarea {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            resize: none;
+            min-height: 52px;
+            max-height: 150px;
+            line-height: 1.5;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .chat-textarea:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .chat-textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .chat-send-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            border: none;
+            background: var(--gradient-1);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4);
+        }
+
+        .chat-send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .chat-footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* INFO MODAL */
+        .info-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .info-overlay.open {
+            display: flex;
+        }
+
+        .info-window {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .info-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            background: var(--bg-secondary);
+        }
+
+        .info-content {
+            padding: 24px;
+        }
+
+        .info-section {
+            margin-bottom: 24px;
+        }
+
+        .info-section h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .info-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .info-item-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .info-item-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .capabilities-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .capability-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .capability-item .cap-icon {
+            font-size: 1.1rem;
+        }
+
+        .cap-check {
+            margin-left: auto;
+            color: var(--accent-green);
+        }
+
+        .close-info {
+            margin-left: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .close-info:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* COMPARE SECTION */
+        .compare-section {
+            display: none;
+            padding: 20px 2rem 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .compare-section.active {
+            display: block;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .compare-table th {
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            text-align: left;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .compare-table td {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .compare-table tr:hover td {
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .check-yes { color: var(--accent-green); font-size: 1.1rem; }
+        .check-partial { color: #f5a623; font-size: 1.1rem; }
+        .check-no { color: var(--accent-secondary); font-size: 1.1rem; }
+
+        /* SCROLL TO TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-4px);
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            z-index: 3000;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* CODE BLOCK */
+        .code-block {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 8px 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-stats { display: none; }
+            nav { display: none; }
+            .hero { padding: 40px 1rem 30px; }
+            .models-grid { grid-template-columns: 1fr; }
+            .chat-window { height: 95vh; max-height: none; }
+            .compare-table { font-size: 0.8rem; }
+            .compare-table th, .compare-table td { padding: 10px 12px; }
+            .filter-tabs { gap: 6px; }
+            .filter-tab { font-size: 0.8rem; padding: 6px 12px; }
+        }
+
+        /* LOADING SKELETON */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-secondary) 50%, var(--bg-card) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* STAR RATING */
+        .stars {
+            color: #f5a623;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">🤖</div>
+                <span class="logo-text">AI Hub</span>
+            </a>
+            <nav>
+                <button class="nav-btn active" onclick="showSection('models')">🗂️ Модели</button>
+                <button class="nav-btn" onclick="showSection('compare')">📊 Сравнение</button>
+            </nav>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <div class="stat-dot"></div>
+                    18 моделей онлайн
+                </div>
+                <div class="stat-badge" style="color: var(--accent-blue);">
+                    ⚡ Все бесплатно
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <div class="hero" id="heroSection">
+            <div class="hero-badge">
+                🚀 Лучшие бесплатные AI модели в одном месте
+            </div>
+            <h1>Общайся с любым <span>AI прямо сейчас</span></h1>
+            <p>Собрали все популярные бесплатные AI модели. Тестируй, сравнивай и выбирай лучшую для твоих задач — без регистрации и без оплаты.</p>
+
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск модели..." oninput="filterModels()">
+                <span class="search-icon">✨</span>
+            </div>
+        </div>
+
+        <!-- MODELS SECTION -->
+        <div id="modelsSection">
+            <!-- FILTERS -->
+            <div class="filter-section">
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="filter-tab active" onclick="setFilter('all', this)">
+                        🌟 Все <span class="filter-count" id="countAll">18</span>
+                    </button>
+                    <button class="filter-tab" onclick="setFilter('text', this)">
+                        💬 Чат <span class="filter-count" id="countText">8</span>
+                    </button>
+                    <button class="filter-tab" onclick="setFilter('code', this)">
+                        💻 Код <span class="filter-count" id="countCode">5</span>
+                    </button>
+                    <button class="filter-tab" onclick="setFilter('math', this)">
+                        🧮 Математика <span class="filter-count" id="countMath">4</span>
+                    </button>
+                    <button class="filter-tab" onclick="setFilter('multilingual', this)">
+                        🌍 Мультиязычные <span class="filter-count" id="countMulti">6</span>
+                    </button>
+                    <button class="filter-tab" onclick="setFilter('fast', this)">
+                        ⚡ Быстрые <span class="filter-count" id="countFast">5</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRID -->
+            <div class="models-section">
+                <div class="section-header">
+                    <span class="section-title">🤖 AI Модели</span>
+                    <span class="models-count" id="modelsCount">Показано: 18 моделей</span>
+                </div>
+                <div class="models-grid" id="modelsGrid"></div>
+            </div>
+        </div>
+
+        <!-- COMPARE SECTION -->
+        <div class="compare-section" id="compareSection">
+            <div class="section-header">
+                <span class="section-title">📊 Сравнение моделей</span>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Модель</th>
+                            <th>Компания</th>
+                            <th>Контекст</th>
+                            <th>Скорость</th>
+                            <th>Код</th>
+                            <th>Мультиязычность</th>
+                            <th>Математика</th>
+                            <th>Бесплатно</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compareTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- CHAT MODAL -->
+    <div class="chat-overlay" id="chatOverlay" onclick="closeChatOnOverlay(event)">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-model-avatar" id="chatAvatar"></div>
+                <div class="chat-model-info">
+                    <h3 id="chatModelName">AI Модель</h3>
+                    <p><span class="online-dot"></span> В сети • Отвечает мгновенно</p>
+                </div>
+                <button class="chat-close" onclick="closeChat()">✕</button>
+            </div>
+            <div class="quick-prompts" id="quickPromptsBar"></div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message" id="welcomeMessage">
+                    <span class="welcome-icon" id="welcomeIcon">🤖</span>
+                    <h4 id="welcomeTitle">Привет! Я готов помочь</h4>
+                    <p id="welcomeDesc">Задайте любой вопрос, и я постараюсь дать вам подробный и полезный ответ.</p>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <div class="chat-input-row">
+                    <textarea 
+                        class="chat-textarea" 
+                        id="chatInput" 
+                        placeholder="Напишите сообщение... (Enter - отправить, Shift+Enter - новая строка)"
+                        rows="1"
+                        onkeydown="handleChatKey(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="chat-send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+                </div>
+                <div class="chat-footer-info">
+                    <span id="modelLabel">🤖 AI отвечает</span>
+                    <span id="msgCount">Сообщений: 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFO MODAL -->
+    <div class="info-overlay" id="infoOverlay" onclick="closeInfoOnOverlay(event)">
+        <div class="info-window" id="infoWindow">
+            <div class="info-header">
+                <div class="chat-model-avatar" id="infoAvatar"></div>
+                <div>
+                    <h3 id="infoModelName"></h3>
+                    <p style="font-size:0.8rem; color: var(--text-secondary);" id="infoCompany"></p>
+                </div>
+                <button class="close-info" onclick="closeInfo()">Закрыть</button>
+            </div>
+            <div class="info-content" id="infoContent"></div>
+        </div>
+    </div>
+
+    <!-- SCROLL TOP -->
+    <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">Готово!</span>
+    </div>
+
+    <script>
+        // ===================== DATA =====================
+        const MODELS = [
+            {
+                id: 'gpt4o-mini',
+                name: 'GPT-4o mini',
+                company: 'OpenAI',
+                icon: '🧠',
+                gradient: 'avatar-1',
+                cardGradient: 'card-gradient-1',
+                category: ['text', 'code', 'multilingual', 'fast'],
+                badges: ['free', 'fast', 'powerful'],
+                description: 'Лёгкая версия GPT-4o с отличным балансом скорости и качества. Поддерживает множество языков и отлично справляется с кодом.',
+                specs: {
+                    context: '128K токенов',
+                    speed: 'Очень быстро',
+                    rating: 90,
+                    stars: '★★★★★'
+                },
+                capabilities: ['Написание текстов', 'Программирование', 'Анализ данных', 'Переводы', 'Вопрос-ответ', 'Мозговой штурм'],
+                info: {
+                    released: '2024',
+                    languages: '50+',
+                    maxTokens: '4096',
+                    trainingData: 'до апр. 2024',
+                    multimodal: 'Нет',
+                    api: 'Есть',
+                    license: 'Проприетарная',
+                    useCase: 'Общие задачи, чат, код'
+                },
+                compare: { code: true, multilingual: true, math: '⚡', free: true, speed: 'Высокая' },
+                quickPrompts: ['Объясни мне квантовую физику простыми словами', 'Напиши функцию на Python для сортировки списка', 'Какие тренды в AI в 2024 году?'],
+                responses: {
+                    default: [
+                        "Отличный вопрос! Давайте разберём это подробно.",
+                        "Я понимаю, что вы имеете в виду. Позвольте мне объяснить это иначе.",
+                        "Интересная тема! Вот что я знаю об этом:",
+                    ]
+                }
+            },
+            {
+                id: 'gemini-flash',
+                name: 'Gemini 1.5 Flash',
+                company: 'Google DeepMind',
+                icon: '💎',
+                gradient: 'avatar-2',
+                cardGradient: 'card-gradient-2',
+                category: ['text', 'multilingual', 'fast', 'math'],
+                badges: ['free', 'fast', 'new'],
+                description: 'Быстрая и эффективная модель от Google. Отлично работает с длинными документами и поддерживает мультимодальные задачи.',
+                specs: {
+                    context: '1M токенов',
+                    speed: 'Молниеносно',
+                    rating: 88,
+                    stars: '★★★★★'
+                },
+                capabilities: ['Анализ документов', 'Программирование', 'Математика', 'Переводы', 'Вопрос-ответ', 'Суммаризация'],
+                info: {
+                    released: '2024',
+                    languages: '40+',
+                    maxTokens: '8192',
+                    trainingData: 'до апр. 2024',
+                    multimodal: 'Да',
+                    api: 'Есть',
+                    license: 'Проприетарная',
+                    useCase: 'Длинные тексты, мультимодальность'
+                },
+                compare: { code: '⚡', multilingual: true, math: true, free: true, speed: 'Очень высокая' },
+                quickPrompts: ['Проанализируй тренды машинного обучения', 'Реши уравнение: x² + 5x + 6 = 0', 'Переведи текст на немецкий язык'],
+                responses: {}
+            },
+            {
+                id: 'claude-haiku',
+                name: 'Claude 3 Haiku',
+                company: 'Anthropic',
+                icon: '🌸',
+                gradient: 'avatar-3',
+                cardGradient: 'card-gradient-3',
+                category: ['text', 'code', 'fast'],
+                badges: ['free', 'fast'],
+                description: 'Самая быстрая модель от Anthropic. Claude известен безопасностью и точностью. Haiku — идеален для быстрых задач.',
+                specs: {
+                    context: '200K токенов',
+                    speed: 'Быстро',
+                    rating: 85,
+                    stars: '★★★★☆'
+                },
+                capabilities: ['Написание текстов', 'Анализ документов', 'Вопрос-ответ', 'Переводы', 'Мозговой штурм', 'Программирование'],
+                info: {
+                    released: '2024',
+                    languages: '10+',
+                    maxTokens: '4096',
+                    trainingData: 'до авг. 2023',
+                    multimodal: 'Да',
+                    api: 'Есть',
+                    license: 'Проприетарная',
+                    useCase: 'Быстрые задачи, безопасность'
+                },
+                compare: { code: true, multilingual: '⚡', math: '⚡', free: true, speed: 'Высокая' },
+                quickPrompts: ['Напиши короткий рассказ о роботе', 'Объясни концепцию нейронных сетей', 'Помоги с написанием email'],
+                responses: {}
+            },
+            {
+                id: 'llama3-70b',
+                name: 'Llama 3 70B',
+                company: 'Meta AI',
+                icon: '🦙',
+                gradient: 'avatar-4',
+                cardGradient: 'card-gradient-4',
+                category: ['text', 'code', 'multilingual'],
+                badges: ['free', 'powerful'],
+                description: 'Открытая мощная модель от Meta. Llama 3 70B — один из лучших open-source вариантов для сложных задач и программирования.',
+                specs: {
+                    context: '8K токенов',
+                    speed: 'Средне',
+                    rating: 87,
+                    stars: '★★★★★'
+                },
+                capabilities: ['Программирование', 'Написание текстов', 'Анализ данных', 'Исследования', 'Вопрос-ответ', 'Обучение'],
+                info: {
+                    released: '2024',
+                    languages: '8',
+                    maxTokens: '4096',
+                    trainingData: 'до дек. 2023',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'Llama 3 Community',
+                    useCase: 'Open-source, локальный запуск'
+                },
+                compare: { code: true, multilingual: '⚡', math: true, free: true, speed: 'Средняя' },
+                quickPrompts: ['Напиши REST API на Node.js', 'Объясни разницу между ML и AI', 'Как работает transformer архитектура?'],
+                responses: {}
+            },
+            {
+                id: 'mistral-7b',
+                name: 'Mistral 7B',
+                company: 'Mistral AI',
+                icon: '🌪️',
+                gradient: 'avatar-5',
+                cardGradient: 'card-gradient-5',
+                category: ['text', 'code', 'fast'],
+                badges: ['free', 'fast'],
+                description: 'Компактная но мощная европейская модель. Mistral 7B удивительно способна для своего размера — быстро и качественно.',
+                specs: {
+                    context: '32K токенов',
+                    speed: 'Очень быстро',
+                    rating: 82,
+                    stars: '★★★★☆'
+                },
+                capabilities: ['Программирование', 'Написание текстов', 'Вопрос-ответ', 'Анализ', 'Переводы'],
+                info: {
+                    released: '2023',
+                    languages: '10+',
+                    maxTokens: '4096',
+                    trainingData: 'до 2023',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'Apache 2.0',
+                    useCase: 'Лёгкие задачи, быстрый ответ'
+                },
+                compare: { code: true, multilingual: '⚡', math: '⚡', free: true, speed: 'Очень высокая' },
+                quickPrompts: ['Напиши алгоритм поиска в ширину', 'Объясни что такое Docker', 'Помоги оптимизировать SQL запрос'],
+                responses: {}
+            },
+            {
+                id: 'deepseek-v2',
+                name: 'DeepSeek-V2',
+                company: 'DeepSeek',
+                icon: '🔬',
+                gradient: 'avatar-6',
+                cardGradient: 'card-gradient-6',
+                category: ['text', 'code', 'math'],
+                badges: ['free', 'powerful', 'code'],
+                description: 'Мощная китайская модель с акцентом на математику и код. DeepSeek-V2 показывает отличные результаты в технических задачах.',
+                specs: {
+                    context: '128K токенов',
+                    speed: 'Средне',
+                    rating: 89,
+                    stars: '★★★★★'
+                },
+                capabilities: ['Математика', 'Программирование', 'Научный анализ', 'Написание кода', 'Алгоритмы', 'Данные'],
+                info: {
+                    released: '2024',
+                    languages: '5+',
+                    maxTokens: '8192',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Есть',
+                    license: 'DeepSeek License',
+                    useCase: 'Математика, код, наука'
+                },
+                compare: { code: true, multilingual: '⚡', math: true, free: true, speed: 'Средняя' },
+                quickPrompts: ['Реши интеграл ∫x²dx', 'Напиши алгоритм динамического программирования', 'Объясни теорему Байеса'],
+                responses: {}
+            },
+            {
+                id: 'qwen2-72b',
+                name: 'Qwen2 72B',
+                company: 'Alibaba Cloud',
+                icon: '🐉',
+                gradient: 'avatar-1',
+                cardGradient: 'card-gradient-1',
+                category: ['text', 'code', 'multilingual', 'math'],
+                badges: ['free', 'powerful', 'new'],
+                description: 'Флагманская модель Alibaba. Qwen2 72B отлично работает с китайским и английским языками, а также превосходна в коде.',
+                specs: {
+                    context: '128K токенов',
+                    speed: 'Средне',
+                    rating: 91,
+                    stars: '★★★★★'
+                },
+                capabilities: ['Многоязычность', 'Программирование', 'Математика', 'Написание текстов', 'Анализ', 'Переводы'],
+                info: {
+                    released: '2024',
+                    languages: '30+',
+                    maxTokens: '8192',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'Qwen License',
+                    useCase: 'Мультиязычные задачи, код'
+                },
+                compare: { code: true, multilingual: true, math: true, free: true, speed: 'Средняя' },
+                quickPrompts: ['Расскажи о культуре Японии', 'Напиши веб-скрапер на Python', 'Объясни как работает GPT'],
+                responses: {}
+            },
+            {
+                id: 'phi3-mini',
+                name: 'Phi-3 Mini',
+                company: 'Microsoft',
+                icon: '🪟',
+                gradient: 'avatar-2',
+                cardGradient: 'card-gradient-2',
+                category: ['text', 'fast', 'code'],
+                badges: ['free', 'fast', 'new'],
+                description: 'Компактная SLM от Microsoft. Phi-3 Mini удивляет своей эффективностью — отличное качество в минимальном размере.',
+                specs: {
+                    context: '4K токенов',
+                    speed: 'Молниеносно',
+                    rating: 78,
+                    stars: '★★★★☆'
+                },
+                capabilities: ['Вопрос-ответ', 'Программирование', 'Написание текстов', 'Инструкции', 'Логика'],
+                info: {
+                    released: '2024',
+                    languages: '5+',
+                    maxTokens: '4096',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'MIT',
+                    useCase: 'Мобильные устройства, edge AI'
+                },
+                compare: { code: '⚡', multilingual: '❌', math: '⚡', free: true, speed: 'Очень высокая' },
+                quickPrompts: ['Напиши функцию на JavaScript', 'Что такое machine learning?', 'Помоги с логической задачей'],
+                responses: {}
+            },
+            {
+                id: 'gemma2-27b',
+                name: 'Gemma 2 27B',
+                company: 'Google',
+                icon: '💠',
+                gradient: 'avatar-3',
+                cardGradient: 'card-gradient-3',
+                category: ['text', 'code', 'multilingual'],
+                badges: ['free', 'new', 'powerful'],
+                description: 'Новая открытая модель от Google. Gemma 2 27B — значительное улучшение предыдущего поколения с отличным качеством.',
+                specs: {
+                    context: '8K токенов',
+                    speed: 'Средне',
+                    rating: 85,
+                    stars: '★★★★★'
+                },
+                capabilities: ['Написание текстов', 'Программирование', 'Анализ', 'Вопрос-ответ', 'Переводы', 'Суммаризация'],
+                info: {
+                    released: '2024',
+                    languages: '15+',
+                    maxTokens: '8192',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'Gemma License',
+                    useCase: 'Open-source альтернатива'
+                },
+                compare: { code: true, multilingual: '⚡', math: '⚡', free: true, speed: 'Средняя' },
+                quickPrompts: ['Напиши эссе о технологиях будущего', 'Объясни концепцию блокчейна', 'Создай план обучения программированию'],
+                responses: {}
+            },
+            {
+                id: 'codestral',
+                name: 'Codestral',
+                company: 'Mistral AI',
+                icon: '⌨️',
+                gradient: 'avatar-4',
+                cardGradient: 'card-gradient-4',
+                category: ['code'],
+                badges: ['free', 'code', 'new'],
+                description: 'Специализированная модель для кода от Mistral. Обучена на 80+ языках программирования — лучший выбор для разработчиков.',
+                specs: {
+                    context: '32K токенов',
+                    speed: 'Быстро',
+                    rating: 90,
+                    stars: '★★★★★'
+                },
+                capabilities: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++', 'Rust', 'Go', 'SQL', 'Bash', 'HTML/CSS'],
+                info: {
+                    released: '2024',
+                    languages: '5 (интерфейс)',
+                    maxTokens: '4096',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Есть',
+                    license: 'MNPL',
+                    useCase: 'Только код и программирование'
+                },
+                compare: { code: true, multilingual: '❌', math: '⚡', free: true, speed: 'Высокая' },
+                quickPrompts: ['Напиши React компонент', 'Отладь этот код: print("hello"', 'Объясни паттерн Singleton'],
+                responses: {}
+            },
+            {
+                id: 'solar-mini',
+                name: 'SOLAR Mini',
+                company: 'Upstage',
+                icon: '☀️',
+                gradient: 'avatar-5',
+                cardGradient: 'card-gradient-5',
+                category: ['text', 'multilingual'],
+                badges: ['free', 'fast'],
+                description: 'Корейская модель с отличной поддержкой русского и английского языков. Компактная и эффективная для разговорных задач.',
+                specs: {
+                    context: '32K токенов',
+                    speed: 'Быстро',
+                    rating: 76,
+                    stars: '★★★★☆'
+                },
+                capabilities: ['Написание текстов', 'Переводы', 'Вопрос-ответ', 'Суммаризация', 'Корейский язык'],
+                info: {
+                    released: '2024',
+                    languages: '20+',
+                    maxTokens: '4096',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Есть',
+                    license: 'Проприетарная',
+                    useCase: 'Многоязычный чат'
+                },
+                compare: { code: '❌', multilingual: true, math: '❌', free: true, speed: 'Высокая' },
+                quickPrompts: ['Привет, как дела?', 'Расскажи мне интересный факт', 'Помоги составить резюме'],
+                responses: {}
+            },
+            {
+                id: 'command-r',
+                name: 'Command R+',
+                company: 'Cohere',
+                icon: '🎯',
+                gradient: 'avatar-6',
+                cardGradient: 'card-gradient-6',
+                category: ['text', 'multilingual', 'code'],
+                badges: ['free', 'powerful'],
+                description: 'Мощная модель для корпоративных задач от Cohere. Специализируется на RAG и работе с документами. Отлично для бизнеса.',
+                specs: {
+                    context: '128K токенов',
+                    speed: 'Средне',
+                    rating: 86,
+                    stars: '★★★★★'
+                },
+                capabilities: ['RAG / Поиск', 'Анализ документов', 'Программирование', 'Бизнес-задачи', 'Переводы', 'Суммаризация'],
+                info: {
+                    released: '2024',
+                    languages: '10+',
+                    maxTokens: '4096',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Есть',
+                    license: 'CC-BY-NC',
+                    useCase: 'Корпоративные задачи, RAG'
+                },
+                compare: { code: '⚡', multilingual: true, math: '⚡', free: true, speed: 'Средняя' },
+                quickPrompts: ['Суммаризируй длинный текст', 'Помоги с бизнес-планом', 'Проанализируй данные продаж'],
+                responses: {}
+            },
+            {
+                id: 'openchat',
+                name: 'OpenChat 3.5',
+                company: 'OpenChat',
+                icon: '💬',
+                gradient: 'avatar-1',
+                cardGradient: 'card-gradient-1',
+                category: ['text', 'fast'],
+                badges: ['free', 'fast'],
+                description: 'Open-source чат-модель, превосходящая ChatGPT-3.5 по многим бенчмаркам. Отличное соотношение скорости и качества.',
+                specs: {
+                    context: '8K токенов',
+                    speed: 'Очень быстро',
+                    rating: 80,
+                    stars: '★★★★☆'
+                },
+                capabilities: ['Разговорный чат', 'Вопрос-ответ', 'Написание текстов', 'Инструкции', 'Анализ'],
+                info: {
+                    released: '2023',
+                    languages: '5+',
+                    maxTokens: '4096',
+                    trainingData: 'до 2023',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'Apache 2.0',
+                    useCase: 'Общий разговорный чат'
+                },
+                compare: { code: '⚡', multilingual: '❌', math: '❌', free: true, speed: 'Очень высокая' },
+                quickPrompts: ['Поговори со мной о философии', 'Что думаешь о AI?', 'Расскажи анекдот'],
+                responses: {}
+            },
+            {
+                id: 'nous-hermes',
+                name: 'Nous Hermes 2',
+                company: 'Nous Research',
+                icon: '⚡',
+                gradient: 'avatar-2',
+                cardGradient: 'card-gradient-2',
+                category: ['text', 'code', 'math'],
+                badges: ['free', 'powerful'],
+                description: 'Fine-tuned версия Mixtral от Nous Research. Отлично следует инструкциям и показывает высокое качество в разных задачах.',
+                specs: {
+                    context: '32K токенов',
+                    speed: 'Средне',
+                    rating: 84,
+                    stars: '★★★★☆'
+                },
+                capabilities: ['Следование инструкциям', 'Программирование', 'Математика', 'Написание', 'Ролевые игры', 'Анализ'],
+                info: {
+                    released: '2024',
+                    languages: '5+',
+                    maxTokens: '4096',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'Apache 2.0',
+                    useCase: 'Следование инструкциям'
+                },
+                compare: { code: true, multilingual: '❌', math: true, free: true, speed: 'Средняя' },
+                quickPrompts: ['Выполни точно мои инструкции', 'Напиши детальный план задачи', 'Создай структурированный отчёт'],
+                responses: {}
+            },
+            {
+                id: 'llama3-8b',
+                name: 'Llama 3 8B',
+                company: 'Meta AI',
+                icon: '🦙',
+                gradient: 'avatar-3',
+                cardGradient: 'card-gradient-3',
+                category: ['text', 'fast', 'code'],
+                badges: ['free', 'fast'],
+                description: 'Компактная версия Llama 3. Несмотря на размер, показывает отличные результаты и работает быстро даже на слабом железе.',
+                specs: {
+                    context: '8K токенов',
+                    speed: 'Очень быстро',
+                    rating: 79,
+                    stars: '★★★★☆'
+                },
+                capabilities: ['Разговорный чат', 'Программирование', 'Написание', 'Вопрос-ответ', 'Краткие задачи'],
+                info: {
+                    released: '2024',
+                    languages: '8',
+                    maxTokens: '4096',
+                    trainingData: 'до дек. 2023',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'Llama 3 Community',
+                    useCase: 'Лёгкие задачи, edge AI'
+                },
+                compare: { code: '⚡', multilingual: '❌', math: '⚡', free: true, speed: 'Очень высокая' },
+                quickPrompts: ['Привет! Расскажи о себе', 'Напиши короткую программу', 'Объясни что такое API'],
+                responses: {}
+            },
+            {
+                id: 'mixtral-8x7b',
+                name: 'Mixtral 8x7B',
+                company: 'Mistral AI',
+                icon: '🎭',
+                gradient: 'avatar-4',
+                cardGradient: 'card-gradient-4',
+                category: ['text', 'code', 'multilingual'],
+                badges: ['free', 'powerful'],
+                description: 'MOE архитектура от Mistral. 8 экспертов на 7B — инновационный подход даёт качество 70B модели при скорости 7B.',
+                specs: {
+                    context: '32K токенов',
+                    speed: 'Быстро',
+                    rating: 86,
+                    stars: '★★★★★'
+                },
+                capabilities: ['Программирование', 'Математика', 'Написание', 'Мультиязычность', 'Анализ', 'Вопрос-ответ'],
+                info: {
+                    released: '2023',
+                    languages: '10+',
+                    maxTokens: '4096',
+                    trainingData: 'до 2023',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'Apache 2.0',
+                    useCase: 'Баланс скорости и качества'
+                },
+                compare: { code: true, multilingual: '⚡', math: true, free: true, speed: 'Высокая' },
+                quickPrompts: ['Объясни MOE архитектуру нейросетей', 'Напиши алгоритм на Python', 'Проанализируй этот текст'],
+                responses: {}
+            },
+            {
+                id: 'yi-large',
+                name: 'Yi Large',
+                company: '01.AI',
+                icon: '🎋',
+                gradient: 'avatar-5',
+                cardGradient: 'card-gradient-5',
+                category: ['text', 'multilingual', 'math'],
+                badges: ['free', 'powerful', 'new'],
+                description: 'Мощная китайская модель от 01.AI. Отлично работает с китайским и английским языками, показывает высокое качество в рассуждениях.',
+                specs: {
+                    context: '32K токенов',
+                    speed: 'Средне',
+                    rating: 83,
+                    stars: '★★★★☆'
+                },
+                capabilities: ['Рассуждения', 'Математика', 'Написание', 'Многоязычность', 'Анализ', 'Вопрос-ответ'],
+                info: {
+                    released: '2024',
+                    languages: '15+',
+                    maxTokens: '4096',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Есть',
+                    license: 'Yi License',
+                    useCase: 'Рассуждения, мультиязычность'
+                },
+                compare: { code: '⚡', multilingual: true, math: true, free: true, speed: 'Средняя' },
+                quickPrompts: ['Реши логическую задачу', 'Расскажи про историю Китая', 'Помоги с математической задачей'],
+                responses: {}
+            },
+            {
+                id: 'wizardlm2',
+                name: 'WizardLM 2 8x22B',
+                company: 'Microsoft',
+                icon: '🧙',
+                gradient: 'avatar-6',
+                cardGradient: 'card-gradient-6',
+                category: ['text', 'code', 'math'],
+                badges: ['free', 'powerful'],
+                description: 'Мощная модель от Microsoft Research на базе Mixtral. Отличается глубокими рассуждениями и следованием сложным инструкциям.',
+                specs: {
+                    context: '64K токенов',
+                    speed: 'Медленно',
+                    rating: 88,
+                    stars: '★★★★★'
+                },
+                capabilities: ['Сложные рассуждения', 'Программирование', 'Математика', 'Написание', 'Анализ', 'Research'],
+                info: {
+                    released: '2024',
+                    languages: '10+',
+                    maxTokens: '8192',
+                    trainingData: 'до 2024',
+                    multimodal: 'Нет',
+                    api: 'Open Source',
+                    license: 'Apache 2.0',
+                    useCase: 'Сложные задачи, исследования'
+                },
+                compare: { code: true, multilingual: '⚡', math: true, free: true, speed: 'Низкая' },
+                quickPrompts: ['Объясни теорему Гёделя', 'Решим сложную математическую задачу', 'Проанализируй философский аргумент'],
+                responses: {}
+            }
+        ];
+
+        // ===================== STATE =====================
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentModel = null;
+        let messageCount = 0;
+        let isTyping = false;
+
+        // ===================== RENDER MODELS =====================
+        function renderModels() {
+            const grid = document.getElementById('modelsGrid');
+            const filtered = getFilteredModels();
+
+            document.getElementById('modelsCount').textContent = `Показано: ${filtered.length} моделей`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: var(--text-secondary);">
+                        <div style="font-size: 3rem; margin-bottom: 16px;">🔍</div>
+                        <h3 style="color: var(--text-primary); margin-bottom: 8px;">Ничего не найдено</h3>
+                        <p>Попробуйте изменить поисковый запрос или фильтр</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(model => createModelCard(model)).join('');
+        }
+
+        function createModelCard(model) {
+            const badgeHTML = model.badges.map(b => {
+                const labels = { free: '✅ Бесплатно', fast: '⚡ Быстрый', new: '🆕 Новый', powerful: '💪 Мощный', code: '💻 Код' };
+                return `<span class="badge badge-${b}">${labels[b]}</span>`;
+            }).join('');
+
+            const ratingGradient = model.specs.rating >= 90 ? 'var(--gradient-1)' : 
+                                   model.specs.rating >= 85 ? 'var(--gradient-3)' : 'var(--gradient-4)';
+
+            return `
+                <div class="model-card ${model.cardGradient}" onclick="openChat('${model.id}')">
+                    <div class="card-header">
+                        <div class="model-avatar ${model.gradient}">${model.icon}</div>
+                        <div class="card-info">
+                            <div class="card-name">${model.name}</div>
+                            <div class="card-company">${model.company}</div>
+                            <div class="card-badges">${badgeHTML}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stars">${model.specs.stars}</div>
+                    <div class="rating-bar">
+                        <div class="rating-fill" style="width: ${model.specs.rating}%; background: ${ratingGradient};"></div>
+                    </div>
+                    
+                    <p class="card-description">${model.description}</p>
+                    
+                    <div class="card-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">Контекст</div>
+                            <div class="spec-value">${model.specs.context}</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Скорость</div>
+                            <div class="spec-value">${model.specs.speed}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-actions">
+                        <button class="btn-chat" onclick="event.stopPropagation(); openChat('${model.id}')">
+                            💬 Начать чат
+                        </button>
+                        <button class="btn-info" onclick="event.stopPropagation(); openInfo('${model.id}')" title="Подробнее">
+                            ℹ️
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ===================== FILTER & SEARCH =====================
+        function getFilteredModels() {
+            return MODELS.filter(model => {
+                const matchFilter = currentFilter === 'all' || model.category.includes(currentFilter);
+                const matchSearch = currentSearch === '' || 
+                    model.name.toLowerCase().includes(currentSearch) ||
+                    model.company.toLowerCase().includes(currentSearch) ||
+                    model.description.toLowerCase().includes(currentSearch);
+                return matchFilter && matchSearch;
+            });
+        }
+
+        function setFilter(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderModels();
+        }
+
+        function filterModels() {
+            currentSearch = document.getElementById('searchInput').value.toLowerCase();
+            renderModels();
+        }
+
+        // ===================== CHAT =====================
+        function openChat(modelId) {
+            currentModel = MODELS.find(m => m.id === modelId);
+            if (!currentModel) return;
+
+            messageCount = 0;
+            document.getElementById('msgCount').textContent = 'Сообщений: 0';
+
+            // Set header
+            const avatar = document.getElementById('chatAvatar');
+            avatar.className = `chat-model-avatar ${currentModel.gradient}`;
+            avatar.textContent = currentModel.icon;
+            document.getElementById('chatModelName').textContent = currentModel.name;
+            document.getElementById('modelLabel').textContent = `${currentModel.icon} ${currentModel.name} отвечает`;
+
+            // Welcome
+            document.getElementById('welcomeIcon').textContent = currentModel.icon;
+            document.getElementById('welcomeTitle').textContent = `Привет! Я ${currentModel.name}`;
+            document.getElementById('welcomeDesc').textContent = `Я готов помочь вам с любыми вопросами. Чем могу быть полезен?`;
+
+            // Quick prompts
+            const promptsBar = document.getElementById('quickPromptsBar');
+            promptsBar.innerHTML = (currentModel.quickPrompts || []).map(p =>
+                `<span class="quick-prompt" onclick="useQuickPrompt('${p.replace(/'/g, "\\'")}')">💡 ${p.length > 35 ? p.substring(0,35)+'...' : p}</span>`
+            ).join('');
+
+            // Clear messages
+            const msgs = document.getElementById('chatMessages');
+            msgs.innerHTML = `
+                <div class="welcome-message" id="welcomeMessage">
+                    <span class="welcome-icon">${currentModel.icon}</span>
+                    <h4>Привет! Я ${currentModel.name}</h4>
+                    <p>Я готов помочь вам с любыми вопросами. Чем могу быть полезен?</p>
+                </div>
+            `;
+
+            document.getElementById('chatInput').value = '';
+            document.getElementById('chatOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            setTimeout(() => document.getElementById('chatInput').focus(), 300);
+        }
+
+        function closeChat() {
+            document.getElementById('chatOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeChatOnOverlay(e) {
+            if (e.target === document.getElementById('chatOverlay')) closeChat();
+        }
+
+        function useQuickPrompt(prompt) {
+            document.getElementById('chatInput').value = prompt;
+            document.getElementById('chatInput').focus();
+        }
+
+        function handleChatKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 150) + 'px';
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text || isTyping) return;
+
+            // Remove welcome
+            const welcome = document.getElementById('welcomeMessage');
+            if (welcome) welcome.remove();
+
+            // Add user message
+            addMessage(text, 'user');
+            input.value = '';
+            input.style.height = 'auto';
+
+            messageCount++;
+            document.getElementById('msgCount').textContent = `Сообщений: ${messageCount}`;
+
+            // Show typing
+            isTyping = true;
+            document.getElementById('sendBtn').disabled = true;
+            showTyping();
+
+            // Generate response
+            const delay = 800 + Math.random() * 1500;
+            await sleep(delay);
+
+            hideTyping();
+            const response = generateResponse(text, currentModel);
+            addMessage(response, 'ai');
+            isTyping = false;
+            document.getElementById('sendBtn').disabled = false;
+            messageCount++;
+            document.getElementById('msgCount').textContent = `Сообщений: ${messageCount}`;
+        }
+
+        function addMessage(text, type) {
+            const msgs = document.getElementById('chatMessages');
+            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+
+            if (type === 'user') {
+                div.innerHTML = `
+                    <div class="message-avatar">👤</div>
+                    <div>
+                        <div class="message-content">${escapeHtml(text)}</div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                `;
+            } else {
+                const formattedText = formatAIResponse(text);
+                div.innerHTML = `
+                    <div class="message-avatar ${currentModel.gradient}">${currentModel.icon}</div>
+                    <div>
+                        <div class="message-content">${formattedText}</div>
+                        <div class="message-time">${currentModel.name} • ${time}</div>
+                    </div>
+                `;
+            }
+
+            msgs.appendChild(div);
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        function showTyping() {
+            const msgs = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'typing-indicator';
+            div.id = 'typingIndicator';
+            div.innerHTML = `
+                <div class="message-avatar ${currentModel.gradient}">${currentModel.icon}</div>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            msgs.appendChild(div);
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        function hideTyping() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+
+        function formatAIResponse(text) {
+            // Format code blocks
+            text = text.replace(/```(\w+)?\n?([\s\S]*?)```/g, (match, lang, code) => 
+                `<div class="code-block">${escapeHtml(code.trim())}</div>`
+            );
+            // Format inline code
+            text = text.replace(/`([^`]+)`/g, '<code style="background: var(--bg-primary); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: var(--accent-green);">$1</code>');
+            // Bold
+            text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Newlines
+            text = text.replace(/\n/g, '<br>');
+            return text;
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // ===================== AI RESPONSE GENERATOR =====================
+        function generateResponse(userText, model) {
+            const text = userText.toLowerCase();
+
+            // Detect intent
+            if (text.includes('привет') || text.includes('hello') || text.includes('hi')) {
+                return getGreeting(model);
+            }
+            if (text.includes('код') || text.includes('программ') || text.includes('python') || text.includes('javascript') || text.includes('функция') || text.includes('напиши')) {
+                return getCodeResponse(userText, model);
+            }
+            if (text.includes('матем') || text.includes('уравнен') || text.includes('задача') || text.includes('реши') || text.includes('интеграл')) {
+                return getMathResponse(userText, model);
+            }
+            if (text.includes('что такое') || text.includes('объясни') || text.includes('расскажи') || text.includes('как работает')) {
+                return getExplanationResponse(userText, model);
+            }
+            if (text.includes('помоги') || text.includes('помощь')) {
+                return getHelpResponse(userText, model);
+            }
+            if (text.includes('анекдот') || text.includes('шутку') || text.includes('рассмеши')) {
+                return getJoke();
+            }
+            if (text.includes('спасибо') || text.includes('благодар')) {
+                return `Пожалуйста! Рад был помочь 😊 Если у вас есть ещё вопросы — задавайте!`;
+            }
+            if (text.includes('кто ты') || text.includes('что ты') || text.includes('расскажи о себе')) {
+                return getAbout(model);
+            }
+
+            return getGeneralResponse(userText, model);
+        }
+
+        function getGreeting(model) {
+            const greetings = [
+                `Привет! 👋 Я ${model.name} от ${model.company}. Готов помочь с любыми вопросами!\n\nМои сильные стороны: ${model.capabilities.slice(0,3).join(', ')}. Что вас интересует?`,
+                `Здравствуйте! 😊 Я ${model.name}. Приятно познакомиться!\n\nЧем могу помочь сегодня?`,
+                `Привет! 🤖 Я готов к работе!\n\n${model.description}\n\nЗадайте мне любой вопрос!`
+            ];
+            return greetings[Math.floor(Math.random() * greetings.length)];
+        }
+
+        function getCodeResponse(userText, model) {
+            const responses = [
+                `Конечно! Вот пример кода:\n\n\`\`\`python\ndef hello_world():\n    """Пример функции"""\n    message = "Hello, World!"\n    print(message)\n    return message\n\n# Вызов функции\nresult = hello_world()\nprint(f"Результат: {result}")\`\`\`\n\nЭтот код демонстрирует основные принципы:\n• **Объявление функции** с docstring\n• **Переменные** и работа со строками\n• **Возвращаемое значение**\n\nХотите, чтобы я объяснил каждую строку подробнее?`,
+                
+                `Отличный запрос! Вот код для вашей задачи:\n\n\`\`\`javascript\n// Функция для обработки данных\nconst processData = (data) => {\n  if (!data || !Array.isArray(data)) {\n    throw new Error('Неверные данные');\n  }\n  \n  return data\n    .filter(item => item !== null)\n    .map(item => ({ ...item, processed: true }))\n    .sort((a, b) => a.id - b.id);\n};\n\nconsole.log(processData([{id: 2}, {id: 1}]));\`\`\`\n\nКод включает:\n• **Валидацию** входных данных\n• **Фильтрацию** null значений\n• **Трансформацию** объектов\n• **Сортировку** по id\n\nМогу адаптировать под вашу конкретную задачу!`,
+
+                `Понял задачу! Реализую:\n\n\`\`\`python\nclass DataProcessor:\n    def __init__(self, data: list):\n        self.data = data\n        self.results = []\n    \n    def process(self) -> list:\n        """Обрабатывает данные и возвращает результат"""\n        for item in self.data:\n            if self._validate(item):\n                self.results.append(self._transform(item))\n        return self.results\n    \n    def _validate(self, item) -> bool:\n        return item is not None and item != ''\n    \n    def _transform(self, item):\n        return str(item).strip().upper()\n\n# Использование\nprocessor = DataProcessor(['hello', 'world', None, ''])\nprint(processor.process())  # ['HELLO', 'WORLD']\`\`\`\n\n**Паттерн:** Класс с инкапсуляцией логики обработки.\nЕсть вопросы?`
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function getMathResponse(userText, model) {
+            const responses = [
+                `Разберём задачу пошагово:\n\n**Дано:** квадратное уравнение x² + 5x + 6 = 0\n\n**Решение через дискриминант:**\n• D = b² - 4ac = 25 - 24 = **1**\n• x₁ = (-5 + √1) / 2 = -4/2 = **-2**\n• x₂ = (-5 - √1) / 2 = -6/2 = **-3**\n\n**Ответ:** x₁ = -2, x₂ = -3\n\n**Проверка:**\n• (-2)² + 5(-2) + 6 = 4 - 10 + 6 = 0 ✅\n• (-3)² + 5(-3) + 6 = 9 - 15 + 6 = 0 ✅`,
+
+                `Решим интеграл шаг за шагом:\n\n**∫ x² dx**\n\nПрименяем формулу: **∫ xⁿ dx = xⁿ⁺¹/(n+1) + C**\n\n• n = 2\n• ∫ x² dx = x²⁺¹/(2+1) + C\n• = x³/3 + C\n\n**Ответ: x³/3 + C**\n\nгде C — константа интегрирования.\n\nХотите разобрать более сложный интеграл?`,
+
+                `Отличная математическая задача!\n\n**Теорема Пифагора:** a² + b² = c²\n\nЕсли a = 3, b = 4:\n• c² = 3² + 4² = 9 + 16 = 25\n• c = √25 = **5**\n\nЭто знаменитый **Египетский треугольник** (3-4-5)!\n\n**Интересный факт:** Пифагор не единственный, кто это знал — вавилоняне открыли это ещё за 1000 лет до него.\n\nМожете задать более сложную задачу?`
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function getExplanationResponse(userText, model) {
+            const responses = [
+                `Отличный вопрос! Позвольте объяснить простыми словами:\n\n**Нейронные сети** — это математические модели, вдохновлённые человеческим мозгом.\n\n**Как это работает:**\n• 🔵 **Входной слой** — принимает данные (текст, изображения)\n• 🟡 **Скрытые слои** — обрабатывают информацию\n• 🔴 **Выходной слой** — даёт ответ\n\n**Аналогия:** Представьте, что вы учитесь ездить на велосипеде. Сначала падаете (ошибка), потом мозг корректирует — это и есть **обратное распространение ошибки** в нейросетях.\n\nХотите узнать подробнее о какой-то части?`,
+
+                `Разберём концепцию:\n\n**Блокчейн** — это распределённая база данных, где каждый блок связан с предыдущим.\n\n**Ключевые свойства:**\n• 🔐 **Неизменность** — нельзя изменить старые записи\n• 🌐 **Децентрализация** — нет единого сервера\n• 👁️ **Прозрачность** — все видят все транзакции\n\n**Как добавляется блок:**\n1. Создаётся транзакция\n2. Узлы сети проверяют её\n3. Блок добавляется в цепочку\n4. Все копии обновляются\n\nПопулярные применения: Bitcoin, Ethereum, NFT, умные контракты.`,
+
+                `Отличный вопрос! Вот простое объяснение:\n\n**Квантовые вычисления** используют принципы квантовой механики.\n\n**Классический компьютер:** бит = 0 ИЛИ 1\n**Квантовый компьютер:** кубит = 0 И 1 одновременно (суперпозиция)\n\n**Преимущества:**\n• Решение задач, которые классическим ПК требуют миллионы лет\n• Взлом криптографии (теоретически)\n• Симуляция молекул для лекарств\n\n**Текущее состояние:** IBM, Google, Microsoft активно работают в этой области. Пока они не превосходят классические ПК в повседневных задачах.`
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function getHelpResponse(userText, model) {
+            return `Конечно, помогу! 😊\n\nЯ **${model.name}** — и вот что я умею лучше всего:\n\n${model.capabilities.map((c, i) => `${i+1}. ${c}`).join('\n')}\n\nПросто напишите, что именно вам нужно, и я сделаю всё возможное!\n\nМожете начать с любого вопроса или задачи. Никаких ограничений! 🚀`;
+        }
+
+        function getJoke() {
+            const jokes = [
+                "Почему программисты путают Хэллоуин и Рождество?\n\nПотому что **Oct 31 = Dec 25**! 🎃\n\n(31 в восьмеричной = 25 в десятичной)",
+                "Бармен говорит: «Нам нельзя обслуживать роботов».\nРобот отвечает: «Ничего, я подожду, пока вы не проапдейтите ваши взгляды» 🤖",
+                "**— Что сказал ноль единице?**\n— Пойдём к умножению, там классные вечеринки!\n**— Почему?**\n— Там можно стать любым! 😄",
+                "Оптимист говорит: «Стакан наполовину полон»\nПессимист говорит: «Стакан наполовину пуст»\n**Программист говорит:** «Стакан в 2 раза больше, чем нужно!» 💻"
+            ];
+            return jokes[Math.floor(Math.random() * jokes.length)];
+        }
+
+        function getAbout(model) {
+            return `Привет! Я **${model.name}** от **${model.company}** 👋\n\n**О себе:**\n${model.description}\n\n**Мои характеристики:**\n• 📏 Контекст: ${model.specs.context}\n• ⚡ Скорость: ${model.specs.speed}\n• ⭐ Рейтинг: ${model.specs.stars}\n\n**Что я умею:**\n${model.capabilities.map(c => `• ${c}`).join('\n')}\n\nЧем могу помочь?`;
+        }
+
+        function getGeneralResponse(userText, model) {
+            const responses = [
+                `Понял ваш вопрос! Позвольте ответить:\n\nЭто действительно интересная тема. **${model.name}** обработал ваш запрос и хочу поделиться своими мыслями:\n\nВаш запрос касается важного аспекта. Вот несколько ключевых моментов:\n\n1. **Понимание контекста** — важно учитывать все детали\n2. **Анализ информации** — рассмотрим с разных сторон\n3. **Практическое применение** — как использовать это в жизни\n\nЕсли хотите, могу углубиться в любой из этих пунктов. Что вас интересует больше всего?`,
+
+                `Отличный вопрос! Я думаю об этом так:\n\n${userText.length > 20 ? 'Ваш запрос очень содержательный.' : 'Хороший короткий вопрос!'}\n\nКак **${model.name}**, я обрабатываю информацию через глубокое обучение. Вот что могу сказать:\n\n• Эта тема имеет несколько важных аспектов\n• Ответ зависит от контекста и цели\n• Есть несколько подходов к решению\n\nМогу предоставить более детальный ответ, если уточните вопрос. Что конкретно вас интересует?`,
+
+                `Интересный запрос! Обрабатываю... 🤔\n\nВот моя развёрнутая мысль:\n\nЭта тема достаточно широкая, и я готов обсудить её подробно. **${model.name}** обучен на большом массиве данных и может помочь с:\n\n📚 **Объяснениями** — доступным языком\n💡 **Идеями** — свежий взгляд на проблему  \n🔧 **Решениями** — практические советы\n📝 **Контентом** — написание и редактирование\n\nУточните свой запрос, и я дам максимально полезный ответ!`
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // ===================== INFO MODAL =====================
+        function openInfo(modelId) {
+            const model = MODELS.find(m => m.id === modelId);
+            if (!model) return;
+
+            const avatar = document.getElementById('infoAvatar');
+            avatar.className = `chat-model-avatar ${model.gradient}`;
+            avatar.textContent = model.icon;
+            document.getElementById('infoModelName').textContent = model.name;
+            document.getElementById('infoCompany').textContent = model.company;
+
+            const content = document.getElementById('infoContent');
+            content.innerHTML = `
+                <div class="info-section">
+                    <h4>📋 Технические характеристики</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-item-label">Дата выпуска</div>
+                            <div class="info-item-value">${model.info.released}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">Языки</div>
+                            <div class="info-item-value">${model.info.languages}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">Макс. токенов</div>
+                            <div class="info-item-value">${model.info.maxTokens}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">Данные до</div>
+                            <div class="info-item-value">${model.info.trainingData}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">Мультимодальность</div>
+                            <div class="info-item-value">${model.info.multimodal}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">API</div>
+                            <div class="info-item-value">${model.info.api}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">Лицензия</div>
+                            <div class="info-item-value">${model.info.license}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-item-label">Контекст</div>
+                            <div class="info-item-value">${model.specs.context}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h4>✨ Возможности</h4>
+                    <div class="capabilities-list">
+                        ${model.capabilities.map(cap => `
+                            <div class="capability-item">
+                                <span class="cap-icon">🔹</span>
+                                <span>${cap}</span>
+                                <span class="cap-check">✓</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h4>🎯 Лучшее применение</h4>
+                    <div class="info-item">
+                        <div class="info-item-value">${model.info.useCase}</div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h4>📊 Рейтинг</h4>
+                    <div style="display: flex; align-items: center; gap: 16px; background: var(--bg-card); padding: 16px; border-radius: 12px;">
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--accent-primary);">${model.specs.rating}%</div>
+                        <div>
+                            <div class="stars" style="font-size: 1.2rem;">${model.specs.stars}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">Общий рейтинг качества</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-chat" onclick="closeInfo(); openChat('${model.id}')" style="width: 100%; margin-top: 8px;">
+                    💬 Начать общение с ${model.name}
+                </button>
+            `;
+
+            document.getElementById('infoOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInfo() {
+            document.getElementById('infoOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeInfoOnOverlay(e) {
+            if (e.target === document.getElementById('infoOverlay')) closeInfo();
+        }
+
+        // ===================== COMPARE TABLE =====================
+        function renderCompareTable() {
+            const tbody = document.getElementById('compareTableBody');
+            tbody.innerHTML = MODELS.map(model => {
+                const codeIcon = model.compare.code === true ? '<span class="check-yes">✅</span>' : 
+                                model.compare.code === '⚡' ? '<span class="check-partial">⚡</span>' : 
+                                '<span class="check-no">❌</span>';
+                const mlIcon = model.compare.multilingual === true ? '<span class="check-yes">✅</span>' : 
+                               model.compare.multilingual === '⚡' ? '<span class="check-partial">⚡</span>' : 
+                               '<span class="check-no">❌</span>';
+                const mathIcon = model.compare.math === true ? '<span class="check-yes">✅</span>' : 
+                                model.compare.math === '⚡' ? '<span class="check-partial">⚡</span>' : 
+                                '<span class="check-no">❌</span>';
+
+                return `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="model-avatar ${model.gradient}" style="width: 36px; height: 36px; font-size: 18px; border-radius: 10px;">${model.icon}</div>
+                                <div>
+                                    <div style="font-weight: 600;">${model.name}</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary);">${model.specs.rating}% рейтинг</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="color: var(--text-secondary);">${model.company}</td>
+                        <td>${model.specs.context}</td>
+                        <td>${model.compare.speed}</td>
+                        <td>${codeIcon}</td>
+                        <td>${mlIcon}</td>
+                        <td>${mathIcon}</td>
+                        <td><span class="check-yes">✅</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ===================== SECTIONS =====================
+        function showSection(section) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const modelsSection = document.getElementById('modelsSection');
+            const compareSection = document.getElementById('compareSection');
+            const heroSection = document.getElementById('heroSection');
+
+            if (section === 'models') {
+                modelsSection.style.display = 'block';
+                compareSection.classList.remove('active');
+                heroSection.style.display = 'block';
+            } else if (section === 'compare') {
+                modelsSection.style.display = 'none';
+                heroSection.style.display = 'none';
+                compareSection.classList.add('active');
+            }
+        }
+
+        // ===================== SCROLL & TOAST =====================
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 400) btn.classList.add('show');
+            else btn.classList.remove('show');
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(msg, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ===================== KEYBOARD =====================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeChat();
+                closeInfo();
+            }
+        });
+
+        // ===================== INIT =====================
+        function init() {
+            renderModels();
+            renderCompareTable();
+            
+            // Count update for filters
+            const counts = {
+                all: MODELS.length,
+                text: MODELS.filter(m => m.category.includes('text')).length,
+                code: MODELS.filter(m => m.category.includes('code')).length,
+                math: MODELS.filter(m => m.category.includes('math')).length,
+                multilingual: MODELS.filter(m => m.category.includes('multilingual')).length,
+                fast: MODELS.filter(m => m.category.includes('fast')).length,
+            };
+            
+            document.getElementById('countAll').textContent = counts.all;
+            document.getElementById('countText').textContent = counts.text;
+            document.getElementById('countCode').textContent = counts.code;
+            document.getElementById('countMath').textContent = counts.math;
+            document.getElementById('countMulti').textContent = counts.multilingual;
+            document.getElementById('countFast').textContent = counts.fast;
+
+            // Animate rating bars on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.width = entry.target.dataset.width || entry.target.style.width;
+                    }
+                });
+            });
+
+            // Welcome toast
+            setTimeout(() => showToast('Добро пожаловать в AI Hub! 🚀', '🤖'), 1000);
+        }
+
+        init();
+    </script>
+</body>
+  </html>
